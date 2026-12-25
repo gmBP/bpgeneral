@@ -12,7 +12,7 @@ const fileIcon = (label) => {
   text.setAttribute('x', '13'); text.setAttribute('y', '17'); text.textContent = label;
   svg.append(text); return svg;
 };
-const FORMATS = [['word', 'Word', 'W'], ['pdf', 'PDF', 'PDF']];
+const FORMATS = [['word', 'Word', 'W'], ['pdf', 'PDF', 'PDF'], ['staff', 'บุคลากร', 'PDF'], ['outside', 'บุคคลภายนอก', 'PDF']];
 
 SYSTEMS.forEach((s) => {
   const card = el(s.url ? 'a' : 'div', 'system' + (s.url ? '' : ' soon'));
@@ -26,12 +26,12 @@ SYSTEMS.forEach((s) => {
 function show() {
   const q = $('q').value.trim().toLowerCase();
   const has = (t) => t.toLowerCase().includes(q);
-  const files = FILES.filter((f) => has(f.type + ' ' + f.name));
+  const files = FILES.filter((f) => has([f.type, f.name, ...FORMATS.filter(([key]) => f[key]).map(([, name]) => name)].join(' ')));
   $('fileList').replaceChildren(...files.map((f) => {
     const card = el('div', 'file'), row = el('div', 'formats');
     FORMATS.filter(([key]) => f[key]).forEach(([key, name, label]) => {
       const a = el('a', key); a.href = f[key]; a.target = '_blank'; a.rel = 'noopener';
-      a.title = 'เปิดไฟล์ ' + name; a.setAttribute('aria-label', `${f.name} ไฟล์ ${name}`);
+      a.title = 'เปิด ' + name; a.setAttribute('aria-label', `${f.name} ${name}`);
       a.append(fileIcon(label), el('span', '', name));
       row.append(a);
     });

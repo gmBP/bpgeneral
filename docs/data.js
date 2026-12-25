@@ -6,11 +6,10 @@ const SYSTEMS = [
   { name: 'แจ้งซ่อมแอร์', desc: 'แจ้งซ่อมเครื่องปรับอากาศ', url: 'https://script.google.com/macros/s/AKfycbwM6YKevgSZv0sUmQX4KG7sS8RM0B43S3Spktkfafl0Ena8p20LK-s2ZdSJEB-2uxJGkg/exec', icon: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.500-2.500M9.5 19.5 12 17l2.500 2.500' },
 ];
 const D = (id) => `https://drive.google.com/file/d/${id}/view`;
-// เอกสารเดียวกันใส่รวมเป็นรายการเดียว มีไฟล์ชนิดไหนก็ใส่ word หรือ pdf
+// เอกสารเดียวกันใส่รวมเป็นรายการเดียว มีไฟล์ชนิดไหนก็ใส่ word หรือ pdf (คู่มือใช้ staff และ outside เป็น PDF)
 const FILES = [
   { type: 'แบบฟอร์ม', name: 'อค-02 ขออนุญาตปรับปรุงอาคารสถานที่', word: D('1zfniWxdhtytVb-G6zRZgWPruGwfF119Q') },
   { type: 'แบบฟอร์ม', name: 'อค-03 ขอเครดิต', word: D('1AL2CRYtf4t9Xox10Tb1X33Ntj6MJGdM3'), pdf: D('1ptGt78CWh2UZ3aHj_aFE2I8_TadWhEle') },
-  { type: 'คู่มือ', name: 'คู่มือกลุ่มบริหารทั่วไป สำหรับบุคลากร', word: D('1PqYFfKx7FY1eGJsKIDltuUjoND8XJrFI'), pdf: D('15KCbtO0e6wnO366rFfkbTUgBUT_Tp4eO') },
-  { type: 'คู่มือ', name: 'คู่มือกลุ่มบริหารทั่วไป สำหรับบุคคลภายนอก', word: D('15HzLBrLJj0iGb4ydTw0TPuTm6pWFoocy'), pdf: D('15Lqw-YE7N6tb_Xf_8VQpqEoYkKP9_BOi') },
-  { type: 'ข้อมูล', name: 'ผังโครงสร้างกลุ่มบริหารทั่วไป', word: D('1Qt37RX6h-MLTtTAxj-5wH8L6Eob5V4eU'), pdf: D('1QVgI1y4oKvU9_jeNlZLRujdDk1fmXyAl') },
+  { type: 'คู่มือ', name: 'คู่มือกลุ่มบริหารทั่วไป', staff: D('15KCbtO0e6wnO366rFfkbTUgBUT_Tp4eO'), outside: D('15Lqw-YE7N6tb_Xf_8VQpqEoYkKP9_BOi') },
+  { type: 'ข้อมูล', name: 'ผังโครงสร้างกลุ่มบริหารทั่วไป', pdf: D('1QVgI1y4oKvU9_jeNlZLRujdDk1fmXyAl') },
 ];

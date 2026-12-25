@@ -34,10 +34,10 @@ section { display: grid; gap: 14px; scroll-margin-top: 16px; }
 .file, details { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .file { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; padding: 14px 16px; color: var(--deep); }
 .file small { color: var(--link); font-weight: 600; font-size: 13px; } .file b { line-height: 1.5; }
-.formats { display: flex; gap: 8px; margin-top: 8px; }
+.formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .formats a { display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; }
 .formats a:hover { background: var(--tint); border-color: currentColor; }
-.formats .word { color: #1553A8; } .formats .pdf { color: #B3261E; }
+.formats .word { color: #1553A8; } .formats .pdf, .formats .staff, .formats .outside { color: #B3261E; }
 .formats svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 .formats text { fill: currentColor; stroke: none; text-anchor: middle; font: 700 7px Arial, sans-serif; }
 .jobs { columns: 3 320px; column-gap: 12px; }
