@@ -13,5 +13,4 @@ const FILES = [
   { type: 'คู่มือ', name: 'คู่มือกลุ่มบริหารทั่วไป สำหรับบุคลากร', word: D('1PqYFfKx7FY1eGJsKIDltuUjoND8XJrFI'), pdf: D('15KCbtO0e6wnO366rFfkbTUgBUT_Tp4eO') },
   { type: 'คู่มือ', name: 'คู่มือกลุ่มบริหารทั่วไป สำหรับบุคคลภายนอก', word: D('15HzLBrLJj0iGb4ydTw0TPuTm6pWFoocy'), pdf: D('15Lqw-YE7N6tb_Xf_8VQpqEoYkKP9_BOi') },
   { type: 'ข้อมูล', name: 'ผังโครงสร้างกลุ่มบริหารทั่วไป', word: D('1Qt37RX6h-MLTtTAxj-5wH8L6Eob5V4eU'), pdf: D('1QVgI1y4oKvU9_jeNlZLRujdDk1fmXyAl') },
-  { type: 'ข้อมูล', name: 'สารสนเทศกลุ่มบริหารทั่วไป ปีการศึกษา 2567', pdf: D('13lObM1niwonqRtKvZnM99pDE3XxqRQ4v') },
 ];
