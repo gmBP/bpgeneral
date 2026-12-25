@@ -5,6 +5,15 @@ const icon = (d) => {
   svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', d); svg.append(path); return svg;
 };
 
+// รูปกระดาษมุมพับ พร้อมตัวอักษรบอกชนิดไฟล์
+const fileIcon = (label) => {
+  const svg = icon('M6 2h9l5 5v15H6zM15 2v5h5');
+  const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  text.setAttribute('x', '13'); text.setAttribute('y', '17'); text.textContent = label;
+  svg.append(text); return svg;
+};
+const FORMATS = [['word', 'Word', 'W'], ['pdf', 'PDF', 'PDF']];
+
 SYSTEMS.forEach((s) => {
   const card = el(s.url ? 'a' : 'div', 'system' + (s.url ? '' : ' soon'));
   if (s.url) card.href = s.url;
@@ -19,9 +28,15 @@ function show() {
   const has = (t) => t.toLowerCase().includes(q);
   const files = FILES.filter((f) => has(f.type + ' ' + f.name));
   $('fileList').replaceChildren(...files.map((f) => {
-    const a = el('a', 'file'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener';
-    a.append(el('small', '', f.type), el('b', '', f.name));
-    return a;
+    const card = el('div', 'file'), row = el('div', 'formats');
+    FORMATS.filter(([key]) => f[key]).forEach(([key, name, label]) => {
+      const a = el('a', key); a.href = f[key]; a.target = '_blank'; a.rel = 'noopener';
+      a.title = 'เปิดไฟล์ ' + name; a.setAttribute('aria-label', `${f.name} ไฟล์ ${name}`);
+      a.append(fileIcon(label), el('span', '', name));
+      row.append(a);
+    });
+    card.append(el('small', '', f.type), el('b', '', f.name), row);
+    return card;
   }));
   const jobs = JOBS.filter((j) => has(j.name + ' ' + j.items.join(' ')));
   $('jobList').replaceChildren(...jobs.map((j) => {
