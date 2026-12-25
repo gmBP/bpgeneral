@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>กลุ่มบริหารทั่วไป โรงเรียนบางพลีราษฎร์บำรุง</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hd">
+  <img class="pic" src="img/banner.webp" srcset="img/banner-800.webp 800w, img/banner.webp 1366w" sizes="100vw" alt="">
+  <div class="bar"><a class="brand" href="#home"><img src="logo.png" alt="ตราโรงเรียนบางพลีราษฎร์บำรุง"><span><b>กลุ่มบริหารทั่วไป</b><span>โรงเรียนบางพลีราษฎร์บำรุง</span></span></a>
+    <nav aria-label="เมนูหลัก"><a href="#home">หน้าแรก</a><a href="#jobs">งานในกลุ่ม</a><a href="#files">แบบฟอร์มและคู่มือ</a></nav></div>
+  <div class="hero"><h1>งานบริหารทั่วไป ครบในที่เดียว</h1><p>เข้าระบบ ค้นหางาน และดาวน์โหลดเอกสาร</p></div>
+  <div class="systems" id="systems"></div>
+</header>
+<main>
+  <label class="search"><span>ค้นหางานหรือเอกสาร</span><input id="q" type="search" placeholder="เช่น ยานพาหนะ ห้องประชุม พยาบาล อค-02"></label>
+  <section id="files"><h2>แบบฟอร์มและคู่มือ</h2><div class="grid" id="fileList"></div></section>
+  <section id="jobs"><h2>งานในกลุ่มบริหารทั่วไป</h2><div class="jobs" id="jobList"></div></section>
+  <p class="empty" id="none" hidden>ไม่พบรายการที่ค้นหา</p>
+</main>
+<footer>กลุ่มบริหารทั่วไป โรงเรียนบางพลีราษฎร์บำรุง</footer>
+<script src="data.js"></script>
+<script src="jobs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
