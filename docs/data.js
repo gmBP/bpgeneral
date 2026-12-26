@@ -8,7 +8,7 @@ const SYSTEMS = [
 const D = (id) => `https://drive.google.com/file/d/${id}/view`;
 // เอกสารเดียวกันใส่รวมเป็นรายการเดียว มีไฟล์ชนิดไหนก็ใส่ word หรือ pdf (คู่มือใช้ staff และ outside เป็น PDF)
 const FILES = [
-  { type: 'แบบฟอร์ม', name: 'อค-01 ขอใช้อาคารสถานที่', pdf: D('1ApMwGOhPyW2UgQt5x2klZAoQwKf_X2hl') },
+  { type: 'แบบฟอร์ม', name: 'อค-01 ขอใช้อาคารสถานที่', pdf: D('1XiG0SWP9vsCgmcCMxsZAI3S7cwsZyhp7') },
   { type: 'แบบฟอร์ม', name: 'อค-02 ขออนุญาตปรับปรุงอาคารสถานที่', word: D('1zfniWxdhtytVb-G6zRZgWPruGwfF119Q') },
   { type: 'แบบฟอร์ม', name: 'อค-03 ขอเครดิต', word: D('1AL2CRYtf4t9Xox10Tb1X33Ntj6MJGdM3'), pdf: D('1ptGt78CWh2UZ3aHj_aFE2I8_TadWhEle') },
   { type: 'คู่มือ', name: 'คู่มือกลุ่มบริหารทั่วไป', staff: D('15KCbtO0e6wnO366rFfkbTUgBUT_Tp4eO'), outside: D('15Lqw-YE7N6tb_Xf_8VQpqEoYkKP9_BOi') },
