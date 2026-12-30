@@ -1,5 +1,5 @@
 // ประกาศวิธีใช้ เด้งเมื่อเข้าเว็บ ถ้าแก้ข้อความสำคัญ ให้เปลี่ยนเลขใน HOWTO_KEY ทุกคนจะเห็นอีกครั้ง
-const HOWTO_KEY = 'howto-2';
+const HOWTO_KEY = 'howto-3';
 const howto = $('howto'), hide = $('howtoHide');
 const hidden = () => { try { return localStorage.getItem(HOWTO_KEY) === '1'; } catch (e) { return false; } };
 const openHowto = () => { hide.checked = hidden(); howto.showModal(); $('howtoClose').focus(); };
