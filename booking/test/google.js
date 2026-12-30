@@ -41,7 +41,14 @@ function createGoogle({ crypto, clock, owner }) {
     getSheetByName(n) { return this.sheets[n] || null; }
     insertSheet(n) { return (this.sheets[n] = new Sheet()); }
   }
-  const driveFile = (id) => ({ getId: () => id, getBlob: () => state.files[id], setTrashed: () => { delete state.files[id]; } });
+  const copyBook = (id, name) => {
+    if (state.copyDown) throw new Error('copy failed');
+    const copy = (state.books['copy ' + id] = new Book('copy ' + id));
+    copy.name = name;
+    for (const [n, s] of Object.entries(state.books[id].sheets)) copy.insertSheet(n).rows = s.rows.map((r) => (r || []).slice());
+    return copy;
+  };
+  const driveFile = (id) => ({ getId: () => id, getName: () => 'ชีต ' + id, makeCopy: (name) => copyBook(id, name), getBlob: () => state.files[id], setTrashed: () => { delete state.files[id]; } });
 
   const services = {
     Session: { getEffectiveUser: () => ({ getEmail: () => owner }) },

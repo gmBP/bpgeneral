@@ -5,8 +5,8 @@ const path = require('path');
 
 const SRC = path.join(__dirname, '..', 'src');
 const EXPORTS = {
-  room: ['Room', "ROOM_", 'setup, remindTomorrow, actions, isStaff, home, staffHome, log: log_'],
-  car: ['Car', "CAR_", 'setup, actions, isStaff, home, staffHome, log: logHistory_'],
+  room: ['Room', "ROOM_", 'setup, remindTomorrow, actions, isStaff, home, staffHome, clearTrial, log: log_'],
+  car: ['Car', "CAR_", 'setup, actions, isStaff, home, staffHome, clearTrial, log: logHistory_'],
 };
 const files = (dir) => fs.readdirSync(path.join(SRC, dir)).filter((f) => f.endsWith('.gs')).sort();
 const read = (...p) => fs.readFileSync(path.join(SRC, ...p), 'utf8');

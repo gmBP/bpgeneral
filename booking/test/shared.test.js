@@ -107,3 +107,43 @@ test('อีเมลแจ้งเตือนมีลิงก์ไปห�
   app.context.remindTomorrow();
   assert.deepEqual(app.google.triggers, ['remindTomorrow']);
 });
+
+test('ล้างคำขอทดลอง: สำรองก่อน เลขที่เริ่มใหม่ ข้อมูลหลักและประวัติการแก้ข้อมูลหลักอยู่ครบ', () => {
+  const app = createApp();
+  const owner = app.signIn();
+  addCar(app, owner, HELPER);
+  addRoom(app, owner, HELPER, 'โสตฯ');
+  const user = app.user();
+  const png = 'data:image/png;base64,iVBORw0KGgo=';
+  for (let i = 0; i < 2; i++) { app.run('room.submitRequest', room({ date: '2027-01-1' + i }), user); app.run('car.submitRequest', user, car({ signature: png })); }
+  const dump = (book) => Object.fromEntries(Object.entries(book.sheets).map(([n, s]) => [n, s.rows.filter((r) => r && r.some(Boolean)).map((r) => [...r])]));
+  const before = { room: dump(app.books.room), car: dump(app.books.car) };
+
+  app.google.copyDown = true;
+  assert.throws(() => app.context.clearTrial(), /copy failed/);
+  assert.deepEqual({ room: dump(app.books.room), car: dump(app.books.car) }, before, 'สำรองไม่ได้ต้องไม่ลบ');
+  app.google.copyDown = false;
+  app.context.clearTrial();
+
+  for (const of of ['room', 'car']) {
+    const after = dump(app.books[of]);
+    assert.deepEqual(dump(app.books['copy ' + of]), before[of], 'ชุดสำรองครบ');
+    assert.equal(before[of]['คำขอ'].length, 3);
+    for (const name of Object.keys(before[of])) {
+      const want = name === 'คำขอ' || name === 'ลายเซ็นผู้ขอ' ? before[of][name].slice(0, 1)
+        : name === 'ประวัติ' ? before[of][name].filter((r, i) => !i || r[1].trim() === '-') : before[of][name];
+      assert.deepEqual(after[name], want, of + ' ' + name);
+    }
+    assert.ok(after['ประวัติ'].length > 1);
+  }
+  assert.match(app.run('room.submitRequest', room(), user).no, /^001\//);
+  assert.match(app.run('car.submitRequest', user, car()).no, /\/001\//);
+});
+
+test('ล้างคำขอไม่ได้ตั้งแต่วันเปิดใช้จริง และเรียกจากหน้าเว็บไม่ได้', () => {
+  const app = createApp({ now: '2027-01-03T17:00:00Z' }); // เที่ยงคืนวันที่ 4 ม.ค. เวลาไทย
+  app.run('room.submitRequest', room({ date: '2027-01-11' }), app.user());
+  assert.throws(() => app.context.clearTrial(), /ถึงวันเปิดใช้จริงแล้ว/);
+  assert.equal(app.sheet('คำขอ', 'room').getLastRow(), 2);
+  for (const name of ['clearTrial', 'room.clearTrial', 'car.clearTrial']) assert.throws(() => app.run(name), /ไม่รู้จักคำสั่งนี้/);
+});

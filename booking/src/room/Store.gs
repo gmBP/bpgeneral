@@ -194,6 +194,13 @@ function log_(no, who, action, detail) {
   save_('history', { at: now_(), no: no, who: who, action: action, detail: String(detail || '').slice(0, 5000) });
 }
 
+/** เรียกจาก clearTrial ใน src/Launch.gs: ลบคำขอและประวัติของคำขอ เก็บประวัติการแก้ข้อมูลหลัก (เลขที่ "-") */
+function clearTrial() {
+  const trim = (key, keep) => keepRows_(sheet_(key), TABLE[key][1].length, keep);
+  trim('history', (row) => row[1].trim() === '-');
+  return trim('requests', () => false);
+}
+
 function settings_() {
   return read_('settings').reduce((o, x) => { if (x.key in o) o[x.key] = x.value; return o; }, Object.assign({}, DEFAULT_SETTINGS));
 }

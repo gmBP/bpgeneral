@@ -160,6 +160,14 @@ function logHistory_(no, who, action, detail) {
   appendRow_('history', [now_(), no, who, action, detail || '']);
 }
 
+/** เรียกจาก clearTrial ใน src/Launch.gs: ลบคำขอ ลายเซ็นผู้ขอ และประวัติของคำขอ เก็บประวัติการแก้ข้อมูลหลัก (เลขที่ "-") */
+function clearTrial() {
+  const trim = (key, keep) => keepRows_(sheet_(key), SHEETS[key][1].length, keep);
+  trim('history', (row) => row[1].trim() === '-');
+  trim('signatures', () => false);
+  return trim('requests', () => false);
+}
+
 function now_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'); }
 
 /** เลขที่ บท.04/000/ปีงบประมาณ (พ.ศ.) เริ่มนับใหม่ทุก 1 ต.ค. ต้องเรียกภายใน withLock_ */
