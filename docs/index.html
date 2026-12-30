@@ -14,7 +14,7 @@
 <header class="hd">
   <img class="pic" src="img/banner.webp" srcset="img/banner-800.webp 800w, img/banner.webp 1376w" sizes="100vw" alt="">
   <div class="bar"><a class="brand" href="#home"><img src="logo.png" alt="ตราโรงเรียนบางพลีราษฎร์บำรุง"><span><b>กลุ่มบริหารทั่วไป</b><span>โรงเรียนบางพลีราษฎร์บำรุง</span></span></a>
-    <nav aria-label="เมนูหลัก"><a href="#home">หน้าแรก</a><a href="#jobs">งานในกลุ่ม</a><a href="#files">แบบฟอร์มและคู่มือ</a></nav></div>
+    <nav aria-label="เมนูหลัก"><a href="#home">หน้าแรก</a><a href="#jobs">งานในกลุ่ม</a><a href="#files">แบบฟอร์มและคู่มือ</a><button type="button" id="howtoOpen">วิธีใช้ระบบ</button></nav></div>
   <div class="hero"><h1>งานบริหารทั่วไป ครบในที่เดียว</h1><p>เข้าระบบ ค้นหางาน และดาวน์โหลดเอกสาร</p></div>
   <div class="systems" id="systems"></div>
 </header>
@@ -25,8 +25,23 @@
   <p class="empty" id="none" hidden>ไม่พบรายการที่ค้นหา</p>
 </main>
 <footer>กลุ่มบริหารทั่วไป โรงเรียนบางพลีราษฎร์บำรุง</footer>
+<dialog id="howto" aria-labelledby="howtoTitle">
+  <div class="howto-head"><h2 id="howtoTitle">ประกาศ: วิธีจองห้องและขอใช้รถ</h2><p>ส่งคำขอออนไลน์ได้แล้ว สำหรับครูและบุคลากร</p></div>
+  <div class="howto-body">
+    <ol>
+      <li><div><b>กดปุ่ม “จองห้อง” หรือ “ขอใช้รถ”</b></div></li>
+      <li><div><b>เข้าใช้งานครั้งแรก</b> กรอกอีเมล @bp-school.ac.th และชื่อ-นามสกุล ไม่ต้องมีรหัสผ่าน
+        <p><b>เฉพาะขอใช้รถ:</b> กด “รับรหัสทางอีเมล” แล้วกรอกรหัส 8 หลักภายใน 10 นาที เครื่องจะจำไว้ 180 วัน</p></div></li>
+      <li><div><b>เลือกวันเวลาที่ว่าง กรอกคำขอ แล้วกดส่ง</b> แนบไฟล์ประกอบได้ในแบบคำขอ</div></li>
+      <li><div><b>ติดตามสถานะ</b> ในระบบ และรับแจ้งผลทางอีเมล</div></li>
+    </ol>
+    <div class="howto-go"><a href="https://gmbp.github.io/RoomBPBK/">จองห้อง</a><a href="https://gmbp.github.io/CarBPBK/">ขอใช้รถ</a></div>
+    <div class="howto-foot"><label><input type="checkbox" id="howtoHide"> ไม่ต้องแสดงอีกในเครื่องนี้</label><button type="button" id="howtoClose">ปิด</button></div>
+  </div>
+</dialog>
 <script src="data.js"></script>
 <script src="jobs.js"></script>
 <script src="app.js"></script>
+<script src="howto.js"></script>
 </body>
 </html>
