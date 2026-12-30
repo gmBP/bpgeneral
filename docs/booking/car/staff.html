@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th" data-system="car">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; worker-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>ระบบขอใช้รถ · ส่วนเจ้าหน้าที่</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600&family=Sarabun:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="../shared/bar.css">
+<link rel="stylesheet" href="repairs.css">
+</head>
+<body>
+<div class="sysbar" id="sysbar" role="navigation" aria-label="เลือกระบบ"></div>
+<header><div class="in"><img class="logo" src="logo.png" alt="ตราโรงเรียนบางพลีราษฎร์บำรุง"><div class="brand"><b>ขอใช้รถ</b><span>ส่วนเจ้าหน้าที่</span></div>
+  <nav hidden aria-label="เมนูหลัก"><button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>ภาพรวม</button><button data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>จองรถ</button><button data-tab="queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>คำขอ</button><button data-tab="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M9 3v5M15 3v5"/></svg>ปฏิทิน</button><button data-tab="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>รายงาน</button><button data-tab="tables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6c0-1.7 3-3 7-3s7 1.3 7 3-3 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/></svg>ข้อมูลหลัก</button></nav>
+  <div class="me"><span id="who"></span><button id="changePassword" aria-label="เปลี่ยนรหัสผ่าน" hidden>รหัสผ่าน</button><button id="signout" hidden>ออกจากระบบ</button></div></div></header>
+<div class="hero" id="hero" hidden><img class="banner" src="img/banner-900.webp" srcset="img/banner-900.webp 900w, img/banner-1800.webp 1800w" sizes="(max-width:940px) 100vw, 72vw" width="1800" height="829" alt="รถตู้ รถกระบะ และรถหกล้อของโรงเรียน หน้าอาคารเรียน พร้อมปฏิทินและนาฬิกา"><div class="in"><div><h1>ภาพรวมวันนี้</h1><p id="todayName"></p></div><div class="kpis" id="kpis"></div></div></div>
+<main>
+  <div id="msg" role="status" hidden></div>
+  <div id="home" hidden>
+    <div class="work">
+      <section class="card"><div class="title"><h2>รอดำเนินการ</h2><span class="mut" id="waitCount"></span></div><div id="waiting"></div><div class="title"><h2>เดินทางวันนี้</h2></div><div id="going"></div></section>
+      <section class="card"><div class="title"><h2>สถานะรถตอนนี้</h2></div><div id="fleet"></div></section>
+    </div>
+  <section class="card" id="day">
+    <div class="title"><h2>ตารางเวลา <span id="dayName"></span></h2><div class="row"><button data-day="-1" aria-label="วันก่อน">‹</button><input id="dayDate" type="date" aria-label="เลือกวัน"><button data-day="1" aria-label="วันถัดไป">›</button></div></div>
+    <div id="lanes"></div>
+  </section>
+  </div>
+  <section id="queue" hidden>
+    <h1>คำขอทั้งหมด</h1>
+    <div class="grid">
+      <label>ค้นหา<input id="search" type="search" placeholder="เลขที่ ชื่อ สถานที่ หรือสแกน QR"></label>
+      <label>สถานะ<select id="filter"></select></label>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section id="book" hidden>
+    <div class="work">
+      <form id="booking" class="card">
+        <h1>จองรถโดยเจ้าหน้าที่</h1>
+        <p class="mut">จองให้ตัวเอง หรือเปลี่ยนชื่อและอีเมลเพื่อจองแทนผู้อื่น คำขอยังต้องผ่านการอนุมัติตามขั้นตอน</p>
+        <h2>ผู้ขอใช้รถ</h2>
+        <div id="bookName"></div>
+        <label>อีเมล<input name="email" type="email" required></label>
+        <div id="bookFields"></div>
+        <div class="grid">
+          <label>รถที่จัดให้<select name="vehicle"></select></label>
+          <label>พนักงานขับรถ<select name="driver"></select></label>
+        </div>
+        <div id="bookOverlap" class="warn" hidden><p></p><label class="check"><input type="checkbox" name="allowOverlap" value="yes"><span>ยืนยันใช้รถหรือคนขับซ้อนกัน</span></label></div>
+        <button class="primary big">จองรถและแจ้งผู้ขอทางอีเมล</button>
+      </form>
+      <section class="card"><div class="title"><h2>รถ</h2><span class="mut" id="bookWhen"></span></div><div id="bookFleet"></div></section>
+    </div>
+  </section>
+  <section id="detail" hidden>
+    <button id="back">‹ กลับ</button>
+    <h1 id="title"></h1>
+    <form id="form">
+      <div class="card" id="step">
+        <h2 id="stepTitle"></h2>
+        <div id="timeline"></div>
+        <div class="grid two" data-for="trip">
+          <label>เลขไมล์ออก<input name="mileageOut" inputmode="numeric" maxlength="9"></label>
+          <label>เลขไมล์กลับ<input name="mileageIn" inputmode="numeric" maxlength="9"></label>
+          <label class="full">หมายเหตุคนขับ<input name="driverNote" maxlength="500"></label>
+        </div>
+        <div class="row" id="actions"></div>
+        <details id="arrange">
+        <summary>ความเห็น รถ คนขับ และหมายเหตุ</summary>
+        <div data-for="head">
+          <label>ความเห็นหัวหน้างานยานพาหนะ<select name="opinionChoice"></select></label>
+          <label id="otherBox" hidden>ระบุความเห็นอื่น ๆ<input name="opinionOther" maxlength="300"></label>
+          <div class="grid">
+            <label>รถที่จัดให้<select name="vehicle"></select></label>
+            <label>พนักงานขับรถ<select name="driver"></select></label>
+          </div>
+          <div id="overlap" class="warn" hidden><p></p><label class="check"><input type="checkbox" name="allowOverlap" value="yes"><span>ยืนยันใช้รถหรือคนขับซ้อนกัน</span></label></div>
+        </div>
+        <label>หมายเหตุถึงผู้ขอ (ต้องกรอกถ้าไม่อนุมัติ)<textarea name="staffNote" maxlength="500"></textarea></label>
+        <button id="saveArrange">บันทึกโดยไม่เปลี่ยนสถานะ</button>
+        </details>
+      </div>
+      <div class="row" id="papers"></div>
+      <div id="evidence" hidden><h2>หลักฐานการจอง</h2><div class="row" id="files"></div></div>
+      <details id="edit">
+        <summary>แก้ไขข้อมูลคำขอหรือสถานะ</summary>
+        <label>สถานะ<select name="status"></select></label>
+        <h2>ผู้ขอ</h2>
+        <div class="grid">
+          <label>ชื่อ-สกุล<input name="name" maxlength="100" required></label>
+          <label>อีเมล<input name="email" type="email" required></label>
+        </div>
+        <div id="fields"></div>
+        <button class="primary">บันทึกและแจ้งผู้ขอทางอีเมล</button>
+      </details>
+      <div class="row" id="removal"><button type="button" class="danger" id="delete">ลบคำขอนี้</button><span class="mut">ใช้กับรายการที่ส่งผิดหรือซ้ำ กู้คืนได้ที่เมนูคำขอ สถานะ "ลบแล้ว"</span></div>
+    </form>
+  </section>
+  <section id="cal" class="card" hidden>
+    <div class="title"><h2>ปฏิทินใช้รถ <span id="month"></span></h2><div class="row month"><button data-by="-1" aria-label="เดือนก่อน">‹</button><button data-by="1" aria-label="เดือนถัดไป">›</button></div></div>
+    <div id="calendar"></div>
+  </section>
+  <section id="reports" hidden>
+    <h1 class="noprint">รายงาน</h1>
+    <div class="tabs noprint" id="reportTabs"><button data-report="usage" aria-pressed="true">การใช้รถ</button><button data-report="repairs" aria-pressed="false">ซ่อมบำรุงประจำรถ (บท.05)</button></div>
+    <div id="usage">
+      <div class="row"><label>ช่วงเวลา<select id="period"></select></label><button id="csv">ดาวน์โหลดรายการ (CSV เปิดใน Excel/Sheets ได้)</button></div>
+      <div id="report"></div>
+    </div>
+    <div id="repairs" hidden>
+      <p id="repairsOld" class="warn" hidden>ส่วนนี้จะใช้ได้เมื่อผู้ดูแลระบบอัปเดต Apps Script เป็นเวอร์ชันใหม่</p>
+      <div id="repairsReady">
+        <div class="grid noprint">
+          <label>รถ<select id="repairPlate"></select></label>
+          <label>ประเภทงบประมาณ<select id="repairBudget"></select></label>
+          <label>ช่วงเวลา (วันที่เข้าซ่อม)<select id="repairYear"></select></label>
+        </div>
+        <div class="row noprint"><button class="primary" id="repairAdd">+ เพิ่มรายการซ่อม</button><button id="repairPrint">พิมพ์ หรือบันทึกเป็น PDF</button><button id="repairCsv">ดาวน์โหลด CSV (Excel/Sheets)</button></div>
+        <p class="mut noprint">ตัวเลือกด้านบนมีผลกับทั้งหน้านี้ ไฟล์ PDF และ CSV ตอนพิมพ์ให้ปิดหัว/ท้ายกระดาษของเบราว์เซอร์</p>
+        <div class="kpis noprint" id="repairTotals"></div>
+        <div id="repairSheets"></div>
+      </div>
+    </div>
+  </section>
+  <section id="tables" hidden>
+    <h1>ข้อมูลหลัก</h1>
+    <p class="mut">กดหัวข้อเพื่อดูรายการ และกดรูปดินสอเพื่อแก้ไข ข้อมูลจะเปลี่ยนเมื่อกดบันทึกเท่านั้น รถ คนขับ หรือผู้อนุมัติที่เลิกใช้ ให้เปลี่ยนเป็น "ปิด" แทนการลบ เพื่อให้เอกสารเดิมยังแสดงครบ</p>
+    <div id="editors"></div>
+  </section>
+  <p class="help"><a href="manual/#staff" target="_blank" rel="noopener">คู่มือเจ้าหน้าที่</a></p>
+</main>
+<dialog id="passwordBox" class="box" aria-labelledby="passwordTitle"><form id="passwordForm">
+  <h2 id="passwordTitle">ตั้งรหัสผ่านให้เจ้าหน้าที่</h2>
+  <p id="passwordNote"></p>
+  <label>รหัสผ่านใหม่<input name="password" autocomplete="off" required></label>
+  <p class="mut">อย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข</p>
+  <p id="passwordError" role="alert"></p>
+  <div class="row"><button type="button" id="passwordCancel">ยกเลิก</button><button class="primary grow">บันทึกรหัสผ่าน</button></div>
+</form></dialog>
+<dialog id="repairBox" class="box" aria-labelledby="repairTitle"><form id="repairForm">
+  <h2 id="repairTitle"></h2>
+  <label>รถ<select name="plate" required></select></label>
+  <div class="grid two">
+    <label>วันที่เข้าซ่อม<input name="dateIn" type="date" required></label>
+    <label>วันตรวจรับ<input name="dateChecked" type="date"></label>
+  </div>
+  <label>รายการซ่อม<textarea name="item" maxlength="500" rows="2" required></textarea></label>
+  <div class="grid two">
+    <label>เลขระยะทางเมื่อเข้าซ่อม<input name="mileage" inputmode="numeric" maxlength="9"></label>
+    <label>จำนวนเงิน (บาท)<input name="amount" inputmode="decimal" maxlength="15"></label>
+  </div>
+  <label>สถานที่ซ่อม<input name="place" maxlength="200"></label>
+  <div id="repairBudgetField"></div>
+  <p class="mut">ยังไม่ทราบระยะทาง จำนวนเงิน หรือวันตรวจรับ เว้นว่างไว้แล้วกลับมาแก้ไขได้</p>
+  <div class="row"><button type="button" class="danger" id="repairDelete">ลบ</button><button type="button" id="repairCancel">ยกเลิก</button><button class="primary grow">บันทึก</button></div>
+</form></dialog>
+<dialog id="viewer" aria-labelledby="fileName">
+  <div class="tools"><div><b id="fileName"></b><span id="fileCount"></span></div>
+    <button id="filePrev" aria-label="ไฟล์ก่อนหน้า">‹</button><button id="fileNext" aria-label="ไฟล์ถัดไป">›</button>
+    <button id="zoomOut" aria-label="ย่อ">−</button><button id="zoomIn" aria-label="ขยาย">+</button>
+    <button id="fileSave">ดาวน์โหลด</button><button id="fileClose" class="primary">ปิด</button></div>
+  <div id="sheet" tabindex="0"></div>
+</dialog>
+<script src="../config.js"></script>
+<script src="../shared/session.js"></script>
+<script src="../shared/bar.js"></script>
+<script src="common.js"></script>
+<script src="staff.js"></script>
+<script src="repairs.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

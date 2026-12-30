@@ -1,0 +1,8 @@
+/* สีและตัวอักษรชุดเดียวกับหน้าแรกและระบบจองห้อง ส่วนโครงหน้าอยู่ใน app.css */
+:root { --navy: #0A2F6E; --royal: #1259C3; --soft: #EDF4FF; --ink: #142339; --mut: #475A78; --line: #D7E3F4; }
+body { font-family: 'Noto Sans Thai', Tahoma, sans-serif; background: #F4F8FE; }
+h1, h2, .kpi b { font-family: Prompt, 'Noto Sans Thai', Tahoma, sans-serif; font-weight: 600; }
+button.primary:hover, .button.primary:hover { background: #0E4BA6; }
+.veh, .item { background: #F4F8FE; }
+.picked { outline: 3px solid #E09A12; outline-offset: 2px; }
+@media (max-width: 940px) { .me .staff { display: none; } }
