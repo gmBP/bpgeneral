@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>เจ้าหน้าที่ จองห้องและขอใช้รถ</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600&display=swap">
+<link rel="stylesheet" href="room/app.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="hd"><div class="pic"><img src="room/img/banner.webp" srcset="room/img/banner-800.webp 800w, room/img/banner.webp 1366w" sizes="(max-width: 860px) 100vw, 80vw" alt=""></div>
+  <div class="bar"><a class="brand" href="staff.html"><img src="logo.png" alt="ตราโรงเรียนบางพลีราษฎร์บำรุง"><span><b>จองห้องและขอใช้รถ</b><span>เจ้าหน้าที่และผู้บริหาร</span></span></a><nav id="nav" aria-label="เมนูหลัก"></nav><div class="who" id="who"></div></div>
+  <div class="hero"><div><h1 id="hello">จองห้องและขอใช้รถ</h1><p id="todayName"></p></div></div>
+</header>
+<main>
+  <section id="enter" hidden></section>
+  <section id="home" hidden></section>
+</main>
+<script src="config.js"></script>
+<script src="shared/session.js"></script>
+<script src="room/common.js"></script>
+<script src="staff.js"></script>
+</body>
+</html>

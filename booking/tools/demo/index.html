@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวอย่างระบบจองห้องและขอใช้รถ</title>
+<meta name="claude:search" content="A clickable demo of a Thai school booking system that joins room booking and vehicle requests under one sign-in. Switch between a teacher, a first-time user and staff roles, send requests, approve them and read the notification emails. All data is made up and resets on reload.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #CAD7EA; color: #142339; font: 400 15px/1.5 'Noto Sans Thai', Tahoma, sans-serif; }
+.top { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding: 7px 14px; background: #fff; border-bottom: 1px solid #B3C2D9; }
+.top p { margin: 0; color: #475A78; font-size: 14px; }
+label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+select, button { min-height: 44px; border: 1px solid #8A9FC0; border-radius: 10px; background: #fff; color: #0A2F6E; font: 600 15px/1.4 'Noto Sans Thai', Tahoma, sans-serif; padding: 6px 12px; cursor: pointer; }
+button:hover { background: #EDF4FF; } button.on { background: #0A2F6E; color: #fff; }
+:focus-visible { outline: 3px solid #E09A12; outline-offset: 2px; }
+.end { margin-left: auto; display: flex; gap: 8px; }
+#stage { position: relative; min-height: 0; } #stage iframe { display: block; border: 0; width: 100%; height: 100%; margin: auto; background: #F4F8FE; } #stage.phone > iframe { width: 390px; }
+#say { position: absolute; z-index: 3; left: 50%; bottom: 100px; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); padding: 12px 16px; border-radius: 12px; background: #0A2F6E; color: #fff; text-align: center; }
+aside { position: absolute; z-index: 2; inset: 0 0 0 auto; width: min(460px, 100%); overflow: auto; padding: 16px; background: #fff; border-left: 1px solid #B3C2D9; box-shadow: -10px 0 30px rgba(10, 47, 110, .2); }
+aside header { display: flex; justify-content: space-between; align-items: center; } h2 { margin: 0; font-size: 19px; color: #0A2F6E; }
+details { border-bottom: 1px solid #D7E3F4; padding: 10px 0; } summary { cursor: pointer; font-weight: 600; } summary span { display: block; font-weight: 400; font-size: 14px; color: #475A78; } pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 8px 0 0; }
+#paper { position: absolute; z-index: 2; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #DCE3EE; } #paper button { margin: 8px 14px; justify-self: start; }
+@media (max-width: 800px) { .top { padding: 6px 10px; } .top p, #size { display: none; } label span { display: none; } .end { margin-left: auto; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <label><span>ลองใช้ในบทบาท</span><select id="role"><option value="teacher">ครู</option><option value="fresh">ครูที่เข้าใช้ครั้งแรก</option><option value="full">ผู้ดูแลระบบ (ห้องและรถ)</option><option value="building">เจ้าหน้าที่ห้อง</option><option value="av">โสตฯ</option><option value="car">เจ้าหน้าที่รถ</option><option value="exec">ผู้บริหาร (ห้อง)</option></select></label>
+  <p>ข้อมูลสมมติทั้งหมด หายเมื่อโหลดหน้าใหม่ และไม่มีการส่งอีเมลจริง</p>
+  <div class="end"><button type="button" id="size" aria-pressed="false">ดูแบบมือถือ</button><button type="button" id="mail">อีเมล <b id="count">0</b></button></div>
+</div>
+<div id="stage"><iframe id="view" title="ระบบจองห้องและขอใช้รถ"></iframe>
+  <div id="paper" hidden><button type="button">ปิดเอกสาร</button><iframe title="เอกสาร"></iframe></div>
+  <aside id="mails" hidden aria-label="อีเมลที่ระบบส่ง"><header><h2>อีเมลที่ระบบจะส่ง</h2><button type="button">ปิด</button></header><p>แสดงเฉพาะที่เกิดจากการลองใช้ครั้งนี้</p><div></div></aside>
+  <div id="say" role="status" hidden></div></div>
+<script src="google.js"></script>
+<script src="backend.js"></script>
+<script src="sample-room.js"></script>
+<script src="sample-car.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.sysbar { background: #072354; }
+.sysbar > div { display: flex; gap: 4px; max-width: 1320px; margin: auto; padding: 0 12px; }
+.sysbar a { display: flex; align-items: center; min-height: 44px; padding: 4px 14px; border-bottom: 3px solid transparent; color: #D4E2F8; font: 500 15px/1.4 'Noto Sans Thai', Tahoma, sans-serif; text-decoration: none; white-space: nowrap; }
+.sysbar a:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.sysbar a[aria-current] { color: #fff; font-weight: 600; border-bottom-color: #fff; }
+@media (max-width: 420px) { .sysbar > div { padding: 0 4px; gap: 0; } .sysbar a { flex: 1; justify-content: center; padding: 4px 6px; font-size: 14px; } }
+@media print { .sysbar { display: none; } }

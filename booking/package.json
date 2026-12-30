@@ -1,0 +1,9 @@
+{
+  "name": "bpbooking",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js test/*/*.test.js",
+    "bundle": "node tools/bundle.js",
+    "demo": "node tools/build-demo.js"
+  }
+}
