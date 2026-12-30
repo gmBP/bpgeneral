@@ -1,7 +1,7 @@
 // แก้ลิงก์ระบบและเอกสารได้ที่ไฟล์นี้ไฟล์เดียว ระบบหรือเอกสารที่ยังไม่มีลิงก์ให้เว้น url เป็น ''
 const SYSTEMS = [
-  { name: 'จองห้อง', desc: 'ดูห้องว่าง ส่งคำขอ ติดตามการอนุมัติ', url: 'https://gmbp.github.io/RoomBPBK/', icon: 'M5 21V4h11v17M3 21h18M12.5 12h.5' },
-  { name: 'ขอใช้รถ', desc: 'ขอใช้รถราชการ ดูตารางรถ', url: 'https://gmbp.github.io/CarBPBK/', icon: 'M3 16V7h11v9M14 10h4l3 3v3h-2M3 16h2M9 16h6M7 18.5a1.8 1.8 0 1 0 0-.1M17 18.5a1.8 1.8 0 1 0 0-.1' },
+  { name: 'จองห้อง', desc: 'ดูห้องว่าง ส่งคำขอ ติดตามการอนุมัติ', url: 'booking/room/', icon: 'M5 21V4h11v17M3 21h18M12.5 12h.5' },
+  { name: 'ขอใช้รถ', desc: 'ขอใช้รถราชการ ดูตารางรถ', url: 'booking/car/', icon: 'M3 16V7h11v9M14 10h4l3 3v3h-2M3 16h2M9 16h6M7 18.5a1.8 1.8 0 1 0 0-.1M17 18.5a1.8 1.8 0 1 0 0-.1' },
   { name: 'แจ้งซ่อม', desc: 'แจ้งซ่อมอาคารสถานที่ อุปกรณ์ และเครื่องปรับอากาศ', url: 'https://gmbp.github.io/schoolcare/', icon: 'M14.5 5.5a4 4 0 0 0 5 5L11 19a2.1 2.1 0 0 1-3-3l8.500-8.500-2-2z' },
 ];
 const D = (id) => `https://drive.google.com/file/d/${id}/view`;
